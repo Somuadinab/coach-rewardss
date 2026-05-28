@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Reward Program</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f0ebe3;
+      --dark: #1e1108;
+      --brown: #3b1f0e;
+      --gold: #a07840;
+      --gold-light: #c9a06a;
+      --text: #2c1a0e;
+      --text-muted: #7a6555;
+      --card-bg: #faf7f3;
+      --border: #ddd5c8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      text-align: center;
+      padding: 48px 24px 0;
+    }
+
+    .logo-wordmark {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 5vw, 32px);
+      letter-spacing: 0.35em;
+      color: var(--dark);
+      font-weight: 400;
+    }
+
+    .logo-sub {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 28px auto 32px;
+    }
+
+    .divider-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .divider-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      text-align: center;
+      padding: 0 24px 40px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 8vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      margin-top: 16px;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* ─── GIFT CARD ─── */
+    .card-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 0 24px 40px;
+    }
+
+    .gift-card {
+      background: linear-gradient(135deg, #2a1506 0%, #3e1f09 50%, #1e1007 100%);
+      border-radius: 16px;
+      padding: 28px 32px;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(30, 17, 8, 0.25), 0 4px 12px rgba(30, 17, 8, 0.15);
+    }
+
+    .gift-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a07840' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .card-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      color: var(--gold-light);
+    }
+
+    .card-label {
+      text-align: right;
+    }
+
+    .card-label span {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .card-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      color: #fff;
+      line-height: 1;
+      position: relative;
+    }
+
+    .card-amount sup {
+      font-size: 28px;
+      vertical-align: super;
+      color: var(--gold-light);
+    }
+
+    .card-amount sub {
+      font-size: 22px;
+      vertical-align: baseline;
+      color: var(--gold-light);
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .card-redeem {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .card-icon svg {
+      width: 36px;
+      height: 28px;
+      opacity: 0.7;
+    }
+
+    /* ─── STEPS ─── */
+    .steps {
+      padding: 0 24px 40px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .step:hover {
+      box-shadow: 0 6px 24px rgba(30, 17, 8, 0.09);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-text {
+      font-size: 15px;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── CTA BUTTON ─── */
+    .cta-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 0 24px 56px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-decoration: none;
+      padding: 20px 52px;
+      border-radius: 4px;
+      width: 100%;
+      max-width: 380px;
+      justify-content: center;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 20px rgba(30, 17, 8, 0.2);
+    }
+
+    .cta-btn:hover {
+      background: #2e1508;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(30, 17, 8, 0.3);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ─── REVIEWS ─── */
+    .reviews-section {
+      padding: 0 24px 60px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .reviews-tag {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .reviews-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 300;
+      color: var(--dark);
+    }
+
+    .reviews-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .reviews-score {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+
+    .reviewer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reviewer-info {}
+
+    .reviewer-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .verified {
+      font-size: 11px;
+      color: #4caf50;
+      font-weight: 400;
+      font-family: 'Jost', sans-serif;
+    }
+
+    .verified::before { content: '✓ '; }
+
+    .reviewer-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .review-body {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── STICKY CTA ─── */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--dark);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.2);
+    }
+
+    .sticky-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-decoration: none;
+      border: 1px solid rgba(201, 160, 106, 0.5);
+      padding: 14px 48px;
+      border-radius: 4px;
+      width: 100%;
+      max-width: 360px;
+      justify-content: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .sticky-btn:hover {
+      border-color: var(--gold-light);
+      background: rgba(201, 160, 106, 0.08);
+    }
+
+    /* bottom padding so content doesn't hide behind bar */
+    body { padding-bottom: 90px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      .header { padding-top: 36px; }
+      .gift-card { padding: 22px 22px; }
+      .card-amount { font-size: 60px; }
+      .cta-btn, .sticky-btn { letter-spacing: 0.2em; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .header, .hero, .card-wrap, .steps, .cta-wrap, .reviews-section {
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero        { animation-delay: 0.1s; }
+    .card-wrap   { animation-delay: 0.2s; }
+    .steps       { animation-delay: 0.3s; }
+    .cta-wrap    { animation-delay: 0.4s; }
+    .reviews-section { animation-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-wordmark">COACH</div>
+    <div class="logo-sub">New York · 1941</div>
+  </header>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">Coach <em>Rewards</em><br>Program</h1>
+    <p class="hero-subtitle">Claim your <strong>$750 Coach reward</strong></p>
+  </section>
+
+  <!-- GIFT CARD -->
+  <div class="card-wrap">
+    <div class="gift-card">
+      <div class="card-top">
+        <div class="card-brand">COACH</div>
+        <div class="card-label">
+          <span>Digital</span>
+          <span>Reward</span>
+        </div>
+      </div>
+      <div class="card-amount">
+        <sup>$</sup>750<sub>.00</sub>
+      </div>
+      <div class="card-bottom">
+        <div class="card-redeem">Redeem · Coach.com</div>
+        <div class="card-icon">
+          <!-- Coach horse & carriage icon approximation -->
+          <svg viewBox="0 0 60 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 32 Q12 20 24 20 L44 20 Q52 20 54 28 L56 36 Q50 40 44 40 L20 40 Q10 40 8 32Z" stroke="#a07840" stroke-width="1.5" fill="none"/>
+            <circle cx="18" cy="40" r="5" stroke="#a07840" stroke-width="1.5" fill="none"/>
+            <circle cx="42" cy="40" r="5" stroke="#a07840" stroke-width="1.5" fill="none"/>
+            <path d="M24 20 L22 10 L14 6" stroke="#a07840" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 6 Q10 4 8 8" stroke="#a07840" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Click "Claim Now"</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Enter your email and basic info</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">Complete 4–5 sponsored deals</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">Enjoy your $750 Coach reward</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a href="https://trksy.org/aff_c?offer_id=3634&aff_id=9512" class="cta-btn" target="_blank" rel="noopener">
+      CLAIM NOW &rarr;
+    </a>
+  </div>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section">
+    <div class="reviews-header">
+      <div class="reviews-tag">Member Vouches</div>
+      <h2 class="reviews-title">What <em>Members</em> Say</h2>
+      <div class="reviews-score">
+        <span class="stars">★★★★★</span>
+        &nbsp;4.9 · 12,438 reviews
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="avatar">J</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Jasmine R. <span class="verified">Verified</span></div>
+          <div class="reviewer-meta">Brooklyn, NY · 3 days ago</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-body">Was eyeing the Tabby for months. Did the steps after work, card hit my email same night. Picked it up in chalk leather.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="avatar">M</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Maya K. <span class="verified">Verified</span></div>
+          <div class="reviewer-meta">Los Angeles, CA · 1 week ago</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-body">Honestly didn't believe it til the email came through. Used mine on the Brooklyn 39 bag — would do it again.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="avatar">A</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Ashley T. <span class="verified">Verified</span></div>
+          <div class="reviewer-meta">Chicago, IL · 2 weeks ago</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-body">Quick and legit. Took maybe 40 mins to finish the deals. Got the Cassie crossbody I'd been saving for.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="reviewer-row">
+        <div class="avatar">D</div>
+        <div class="reviewer-info">
+          <div class="reviewer-name">Danielle P. <span class="verified">Verified</span></div>
+          <div class="reviewer-meta">Miami, FL · 3 weeks ago</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-body">My friend told me about this and I thought no way. Card landed in 24h. Coach wallet + a small leather pouch sorted.</p>
+    </div>
+  </section>
+
+  <!-- STICKY BAR -->
+  <div class="sticky-bar">
+    <a href="https://trksy.org/aff_c?offer_id=3634&aff_id=9512" class="sticky-btn" target="_blank" rel="noopener">
+      CLAIM NOW &rarr;
+    </a>
+  </div>
+
+</body>
+</html>
